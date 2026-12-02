@@ -189,6 +189,35 @@ a.member:hover{border-color:var(--cobalt)}
 .side .btn.solid{background:var(--cobalt);color:#fff;border-color:var(--cobalt);justify-content:center}
 .side .where{color:var(--soft);text-align:center;margin-top:-4px}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+/* projects layer */
+.pcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:clamp(28px,4vw,44px)}
+.pcard{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.pcard:hover{border-color:var(--cobalt);background:var(--zone)}
+.pcard span{font:700 13px "Space Grotesk",Inter,sans-serif;color:var(--cobalt)}
+.pcard b{font:600 17px/1.2 "Space Grotesk",Inter,sans-serif}
+.pcard em{font-style:normal;font-size:13.5px;color:var(--soft);line-height:1.35}
+@media(max-width:1000px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pcards{grid-template-columns:minmax(0,1fr)}}
+.mh2 h3{font-size:20px}
+.grid .g{grid-column:1/-1;background:var(--zone);font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);padding:8px 12px}
+.project{padding:clamp(28px,4vw,48px) max(5vw,16px) 0;scroll-margin-top:56px}
+.project+.project .p-head{border-top:1px solid var(--rule)}
+.p-head{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-top:28px;padding-bottom:8px}
+.project:first-of-type .p-head{padding-top:8px}
+.p-num{font:700 40px/1 "Space Grotesk",Inter,sans-serif;color:var(--cobalt)}
+.p-head h3{font-size:clamp(26px,3vw,34px)}
+.p-sub{margin-top:8px;color:var(--soft);max-width:64ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--zone);color:var(--ink)}
+.p-team{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px}
+.p-team .team{margin:0}
+.project .cases{margin-top:14px}
+.case h4.ct{margin:0;font:600 clamp(19px,2vw,23px)/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.case>summary:hover h4.ct{color:var(--cobalt)}
+.pending{padding:18px 0 4px 80px;color:var(--soft);font-style:italic}
+.plain{margin:0;padding:18px 0 4px 100px;max-width:80ch}
+.plain li+li{margin-top:8px}
+@media(max-width:600px){.p-head{grid-template-columns:minmax(0,1fr);gap:6px}.p-num{font-size:28px}.pending{padding-left:0}.plain{padding-left:20px}}
 </style>
 
 </head>
@@ -201,7 +230,7 @@ a.member:hover{border-color:var(--cobalt)}
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#work">Work</a></li>
-    <li><a href="#case-studies">Case studies</a></li>
+    <li><a href="#case-studies">Projects</a></li>
     <li><a href="#builds">Products</a></li>
     <li><a href="#approach">How I work</a></li>
     <li class="keep"><a href="#contact">Contact</a></li>
@@ -238,8 +267,19 @@ a.member:hover{border-color:var(--cobalt)}
 <section class="band" id="work">
   <div class="wrap">
     <div class="matrix-head">
-      <h2><span class="eyebrow">Work overview</span>Eight projects, and where I added value</h2>
-      <p>Each row is a case study below. Filled cells show the delivery stages I owned or drove.</p>
+      <h2><span class="eyebrow">Work overview</span>Five projects</h2>
+      <p>The main pieces of work I led or shaped. Open any project for its case studies.</p>
+    </div>
+    <div class="pcards">
+      <a class="pcard" href="#p-payment"><span>01</span><b>Payment project</b><em>Gateway integration, order and payment data</em></a>
+      <a class="pcard" href="#p-slots"><span>02</span><b>Slot management</b><em>Launch weekend, 13 outlets</em></a>
+      <a class="pcard" href="#p-mapping"><span>03</span><b>Cross-system product mapping</b><em>Website to store stock</em></a>
+      <a class="pcard" href="#p-erp"><span>04</span><b>ERP phase 1</b><em>Brands, category, SPU and SKU, settings</em></a>
+      <a class="pcard" href="#p-security"><span>05</span><b>Security migration</b><em>Single sign-on and role permissions</em></a>
+    </div>
+    <div class="matrix-head mh2">
+      <h3>Where I added value, case by case</h3>
+      <p>Each row is a case study. Filled cells show the delivery stages I owned or drove.</p>
     </div>
     <div class="mx">
       <div class="grid" role="table" aria-label="Projects by delivery stage">
@@ -251,17 +291,11 @@ a.member:hover{border-color:var(--cobalt)}
         <div class="h" role="columnheader">After launch</div>
         <div class="h l" role="columnheader">Outcome</div>
 
+        <div class="g">Payment project</div>
+
         <div class="n"><a href="#checkout">Online checkout and device locking</a></div>
         <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div>
         <div class="s">Live Aug 2026</div>
-
-        <div class="n"><a href="#launch">Launch weekend and slot booking</a></div>
-        <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div>
-        <div class="s">Live Sep 2026</div>
-
-        <div class="n"><a href="#fulfilment">Delivery fulfilment rules</a></div>
-        <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div>
-        <div class="s">20 scenarios</div>
 
         <div class="n"><a href="#orders">Paid orders with no stock reserved</a></div>
         <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div><div class="c"><i class="y" aria-label="yes"></i></div>
@@ -271,13 +305,27 @@ a.member:hover{border-color:var(--cobalt)}
         <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div><div class="c"><i class="y" aria-label="yes"></i></div>
         <div class="s">Fix specified</div>
 
-        <div class="n"><a href="#voucher">Voucher payments saved wrongly</a></div>
-        <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div>
-        <div class="s">Fix guide ready</div>
+        <div class="g">Slot management</div>
+
+        <div class="n"><a href="#launch">Launch weekend and slot booking</a></div>
+        <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div>
+        <div class="s">Live Sep 2026</div>
+
+        <div class="g">Cross-system product mapping</div>
 
         <div class="n"><a href="#mapping">Product mapping and receipt fixes</a></div>
         <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div>
         <div class="s">Fix specified</div>
+
+        <div class="g">More case studies</div>
+
+        <div class="n"><a href="#fulfilment">Delivery fulfilment rules</a></div>
+        <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div>
+        <div class="s">20 scenarios</div>
+
+        <div class="n"><a href="#voucher">Voucher payments saved wrongly</a></div>
+        <div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div>
+        <div class="s">Fix guide ready</div>
 
         <div class="n"><a href="#qc">Reservation edit QC gate</a></div>
         <div class="c"><i aria-label="no"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i class="y" aria-label="yes"></i></div><div class="c"><i aria-label="no"></i></div>
@@ -288,17 +336,28 @@ a.member:hover{border-color:var(--cobalt)}
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="case-studies">
-  <div class="wrap cases-bar"><h2><span class="eyebrow">In depth</span>Case studies</h2><button type="button" id="toggleAll">Expand all</button></div>
-  <div class="wrap cases">
+<section class="band" style="padding-top:0;padding-bottom:0" id="case-studies">
+  <div class="wrap cases-bar"><h2><span class="eyebrow">In depth</span>Projects</h2><button type="button" id="toggleAll">Expand all</button></div>
+</section>
 
-    <details class="case" id="checkout" open>
-      <summary><h3>Online checkout and device locking</h3><span class="sum-f"><b>Caught pre-sprint</b><span>A double-booking risk that would have sold one physical phone to two customers</span></span></summary>
-      <div class="case-body">
-        <div class="meta"><span><b>Role:</b> technical project lead and QC</span><span><b>Period:</b> 2026, live August 2026</span><span><b>Team</b></span>
+  <section class="project" id="p-payment">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="p-num">01</span>
+        <div>
+          <h3>Payment project</h3>
+          <p class="p-sub">Moving the online store to a new payment gateway, and fixing the order and payment data around it.</p>
+          <div class="chips"><span class="chip">Payment gateway integration</span><span class="chip">Reservation and web order implementation</span><span class="chip">Payment reporting</span><span class="chip">Order integrity</span></div>
           <!-- Team chips. Add a named colleague only with their consent:
-               <a class="member" href="LINKEDIN_URL"><span class="av">AB</span>First name <em>· Role</em></a> -->
-          <div class="team"><span class="member"><span class="av">4</span>Developers</span><span class="member"><span class="av">QA</span>Quality assurance</span><span class="member"><span class="av">PG</span>Payment gateway partner</span></div></div>
+           <a class="member" href="LINKEDIN_URL"><span class="av">AB</span>First name <em>· Role</em></a> -->
+          <div class="p-team"><b>Team</b><div class="team"><span class="member"><span class="av">4</span>Developers</span><span class="member"><span class="av">QA</span>Quality assurance</span><span class="member"><span class="av">PG</span>Payment gateway partner</span></div></div>
+        </div>
+      </div>
+      <div class="cases">
+    <details class="case" id="checkout" open>
+      <summary><h4 class="ct">Online checkout and device locking</h4><span class="sum-f"><b>Caught pre-sprint</b><span>A double-booking risk that would have sold one physical phone to two customers</span></span></summary>
+      <div class="case-body">
+        <div class="meta"><span><b>Role:</b> technical project lead and QC</span><span><b>Period:</b> 2026, live August 2026</span><span><b>With:</b> 4 developers, QA, payment gateway</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>The online store was moving to a new payment gateway. Each second-hand phone is a unique unit identified by its IMEI, but checkout held only the product, not the unit.</p></div>
         <div><h4>What I did</h4><p>Walked the payment flow before development started and found that two customers paying within the same window could both secure the same IMEI. I specified locking the unit at checkout with automatic release when a 15-minute payment window lapses.</p></div>
@@ -307,8 +366,50 @@ a.member:hover{border-color:var(--cobalt)}
       </div>
     </details>
 
+    <details class="case" id="orders">
+      <summary><h4 class="ct">Paid orders with no stock reserved</h4><span class="sum-f"><b>18 of 21</b><span>Recent web orders were paid while the store system failed to reserve stock</span></span></summary>
+      <div class="case-body">
+        <div class="meta"><span><b>Role:</b> investigator and incident author</span><span><b>Period:</b> Oct 2026</span><span><b>Audience:</b> development team</span></div>
+        <div class="story">
+        <div><h4>Problem</h4><p>A single customer query about a collection the next day. Tracing it through the application log showed the order was paid but no unit had been reserved, and nothing had alerted anyone.</p></div>
+        <div><h4>What I did</h4><p>Checked every web order since the start of the pattern, then identified two root causes: website products not mapped to store stock, and units already reserved elsewhere. Wrote an incident document with evidence, affected orders, proposed fixes and open questions.</p></div>
+        <div class="wide"><h4>Result</h4><p>A one-customer complaint became a documented systemic issue with a clear fix list, before more customers arrived to collect phones that were not there.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="case" id="reports">
+      <summary><h4 class="ct">Sales reports with wrong payment labels</h4><span class="sum-f"><b>6 reports</b><span>Confirmed affected, with 3 more flagged for checking</span></span></summary>
+      <div class="case-body">
+        <div class="meta"><span><b>Role:</b> analyst, root-cause tracing</span><span><b>Period:</b> Oct 2026</span><span><b>Scope:</b> about 73 reports reviewed</span></div>
+        <div class="story">
+        <div><h4>Problem</h4><p>When a single sale used more than one payment method, the compliance sales export attached amounts to the wrong method. Finance could not trust payment totals by method.</p></div>
+        <div><h4>What I did</h4><p>Compared the exported files against the report code and traced the cause to a field-numbering mismatch between payment names and amounts. I then checked the same pattern across every report in the file, not just the one raised.</p></div>
+        <div class="wide"><h4>Result</h4><p>The exact fix was specified, and the scope widened from one reported export to every affected report, so the problem is fixed once instead of rediscovered report by report.</p></div>
+        </div>
+      </div>
+    </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="p-slots">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="p-num">02</span>
+        <div>
+          <h3>Slot management</h3>
+          <p class="p-sub">Early-opening launch weekend with bookable service slots across 13 outlets.</p>
+          <div class="chips"><span class="chip">Reservations</span><span class="chip">Web orders</span><span class="chip">Slot booking</span></div>
+          <!-- Team chips. Add a named colleague only with their consent:
+           <a class="member" href="LINKEDIN_URL"><span class="av">AB</span>First name <em>· Role</em></a> -->
+          
+        </div>
+      </div>
+      <div class="cases">
     <details class="case" id="launch">
-      <summary><h3>Launch weekend and slot booking</h3><span class="sum-f"><b>13 outlets</b><span>Opened at 9am for a flagship phone launch, on the planned date</span></span></summary>
+      <summary><h4 class="ct">Launch weekend and slot booking</h4><span class="sum-f"><b>13 outlets</b><span>Opened at 9am for a flagship phone launch, on the planned date</span></span></summary>
       <div class="case-body">
         <div class="meta"><span><b>Role:</b> requirements owner for one of two workstreams</span><span><b>Period:</b> Sep 2026</span><span><b>Scope:</b> 13 outlets opening early</span></div>
         <div class="story">
@@ -330,8 +431,99 @@ a.member:hover{border-color:var(--cobalt)}
       </div>
     </details>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="p-mapping">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="p-num">03</span>
+        <div>
+          <h3>Cross-system product mapping</h3>
+          <p class="p-sub">Keeping website products matched to store stock, and the receipts that depend on it.</p>
+          <div class="chips"><span class="chip">Product mapping</span><span class="chip">Receipt layout</span><span class="chip">QA test pack</span></div>
+          <!-- Team chips. Add a named colleague only with their consent:
+           <a class="member" href="LINKEDIN_URL"><span class="av">AB</span>First name <em>· Role</em></a> -->
+          
+        </div>
+      </div>
+      <div class="cases">
+    <details class="case" id="mapping">
+      <summary><h4 class="ct">Product mapping and receipt fixes</h4><span class="sum-f"><b>~20 a day</b><span>Accessories needing manual re-mapping between website and store stock</span></span></summary>
+      <div class="case-body">
+        <div class="meta"><span><b>Role:</b> analyst and QA author</span><span><b>Period:</b> Nov 2026</span><span><b>Deliverables:</b> 4</span></div>
+        <div class="story">
+        <div><h4>Problem</h4><p>Bulk mapping could silently save wrong matches: in one incident, 16 styluses were linked to an older model's option. Separately, receipts at branches without a header printed the amount column out of line.</p></div>
+        <div><h4>What I did</h4><p>Traced and specified the root cause and fix for wrong mapping, and for the receipt layout. Wrote a QA test pack (2 test cases, 3 pass/fail checks, 22 screenshotted steps) because QA had no clear definition of what to test, and specified a clear error message for invalid mappings.</p></div>
+        <div class="wide"><h4>Result</h4><p>Developers and QA received a fix they could build and verify against. The new error message saves staff an estimated 2 minutes per mapping error.</p></div>
+        </div>
+      </div>
+    </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="p-erp">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="p-num">04</span>
+        <div>
+          <h3>ERP phase 1</h3>
+          <p class="p-sub">Implementing the first set of ERP features.</p>
+          <div class="chips"><span class="chip">Brands</span><span class="chip">Category</span><span class="chip">SPU and SKU</span><span class="chip">Settings</span></div>
+          <!-- Team chips. Add a named colleague only with their consent:
+           <a class="member" href="LINKEDIN_URL"><span class="av">AB</span>First name <em>· Role</em></a> -->
+          
+        </div>
+      </div>
+      <div class="cases">
+        <p class="pending">Full write-up in progress.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="p-security">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="p-num">05</span>
+        <div>
+          <h3>Security migration</h3>
+          <p class="p-sub">Moving staff sign-in and roles onto a new system safely.</p>
+          <div class="chips"><span class="chip">Single sign-on</span><span class="chip">Role permissions</span><span class="chip">Offboarding</span></div>
+          <!-- Team chips. Add a named colleague only with their consent:
+           <a class="member" href="LINKEDIN_URL"><span class="av">AB</span>First name <em>· Role</em></a> -->
+          
+        </div>
+      </div>
+      <div class="cases">
+        <ul class="plain">
+          <li>Single sign-on migration plan: hard cutover, session limits, staff offboarding procedure, risk register and a cleaned user list across two systems.</li>
+          <li>Role permission comparison for a system migration, catching reused role IDs and incomplete permission data before mapping began.</li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="p-more">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="p-num">+</span>
+        <div>
+          <h3>More case studies</h3>
+          <p class="p-sub">Rules, data fixes and QC work outside the projects above.</p>
+          <div class="chips"><span class="chip">Fulfilment rules</span><span class="chip">Payment data</span><span class="chip">QC gate</span></div>
+          <!-- Team chips. Add a named colleague only with their consent:
+           <a class="member" href="LINKEDIN_URL"><span class="av">AB</span>First name <em>· Role</em></a> -->
+          
+        </div>
+      </div>
+      <div class="cases">
     <details class="case" id="fulfilment">
-      <summary><h3>Delivery fulfilment rules</h3><span class="sum-f"><b>20 scenarios</b><span>All 16 spec cases reproduced, plus 4 edge cases the specs did not show</span></span></summary>
+      <summary><h4 class="ct">Delivery fulfilment rules</h4><span class="sum-f"><b>20 scenarios</b><span>All 16 spec cases reproduced, plus 4 edge cases the specs did not show</span></span></summary>
       <div class="case-body">
         <div class="meta"><span><b>Role:</b> analyst, rules and test design</span><span><b>Period:</b> Nov to Dec 2026</span><span><b>Scope:</b> Standard and Same-day delivery</span></div>
         <div class="story">
@@ -369,32 +561,8 @@ a.member:hover{border-color:var(--cobalt)}
       </div>
     </details>
 
-    <details class="case" id="orders">
-      <summary><h3>Paid orders with no stock reserved</h3><span class="sum-f"><b>18 of 21</b><span>Recent web orders were paid while the store system failed to reserve stock</span></span></summary>
-      <div class="case-body">
-        <div class="meta"><span><b>Role:</b> investigator and incident author</span><span><b>Period:</b> Oct 2026</span><span><b>Audience:</b> development team</span></div>
-        <div class="story">
-        <div><h4>Problem</h4><p>A single customer query about a collection the next day. Tracing it through the application log showed the order was paid but no unit had been reserved, and nothing had alerted anyone.</p></div>
-        <div><h4>What I did</h4><p>Checked every web order since the start of the pattern, then identified two root causes: website products not mapped to store stock, and units already reserved elsewhere. Wrote an incident document with evidence, affected orders, proposed fixes and open questions.</p></div>
-        <div class="wide"><h4>Result</h4><p>A one-customer complaint became a documented systemic issue with a clear fix list, before more customers arrived to collect phones that were not there.</p></div>
-        </div>
-      </div>
-    </details>
-
-    <details class="case" id="reports">
-      <summary><h3>Sales reports with wrong payment labels</h3><span class="sum-f"><b>6 reports</b><span>Confirmed affected, with 3 more flagged for checking</span></span></summary>
-      <div class="case-body">
-        <div class="meta"><span><b>Role:</b> analyst, root-cause tracing</span><span><b>Period:</b> Oct 2026</span><span><b>Scope:</b> about 73 reports reviewed</span></div>
-        <div class="story">
-        <div><h4>Problem</h4><p>When a single sale used more than one payment method, the compliance sales export attached amounts to the wrong method. Finance could not trust payment totals by method.</p></div>
-        <div><h4>What I did</h4><p>Compared the exported files against the report code and traced the cause to a field-numbering mismatch between payment names and amounts. I then checked the same pattern across every report in the file, not just the one raised.</p></div>
-        <div class="wide"><h4>Result</h4><p>The exact fix was specified, and the scope widened from one reported export to every affected report, so the problem is fixed once instead of rediscovered report by report.</p></div>
-        </div>
-      </div>
-    </details>
-
     <details class="case" id="voucher">
-      <summary><h3>Voucher payments saved wrongly</h3><span class="sum-f"><b>8 gaps</b><span>Traced across checkout, order editing and reporting code</span></span></summary>
+      <summary><h4 class="ct">Voucher payments saved wrongly</h4><span class="sum-f"><b>8 gaps</b><span>Traced across checkout, order editing and reporting code</span></span></summary>
       <div class="case-body">
         <div class="meta"><span><b>Role:</b> analyst and fix guide author</span><span><b>Period:</b> Dec 2026</span><span><b>Status:</b> ready for staging test</span></div>
         <div class="story">
@@ -405,20 +573,8 @@ a.member:hover{border-color:var(--cobalt)}
       </div>
     </details>
 
-    <details class="case" id="mapping">
-      <summary><h3>Product mapping and receipt fixes</h3><span class="sum-f"><b>~20 a day</b><span>Accessories needing manual re-mapping between website and store stock</span></span></summary>
-      <div class="case-body">
-        <div class="meta"><span><b>Role:</b> analyst and QA author</span><span><b>Period:</b> Nov 2026</span><span><b>Deliverables:</b> 4</span></div>
-        <div class="story">
-        <div><h4>Problem</h4><p>Bulk mapping could silently save wrong matches: in one incident, 16 styluses were linked to an older model's option. Separately, receipts at branches without a header printed the amount column out of line.</p></div>
-        <div><h4>What I did</h4><p>Traced and specified the root cause and fix for wrong mapping, and for the receipt layout. Wrote a QA test pack (2 test cases, 3 pass/fail checks, 22 screenshotted steps) because QA had no clear definition of what to test, and specified a clear error message for invalid mappings.</p></div>
-        <div class="wide"><h4>Result</h4><p>Developers and QA received a fix they could build and verify against. The new error message saves staff an estimated 2 minutes per mapping error.</p></div>
-        </div>
-      </div>
-    </details>
-
     <details class="case" id="qc">
-      <summary><h3>Reservation edit QC gate</h3><span class="sum-f"><b>42 cases</b><span>Across 5 entry points and 5 functions, with spec gaps logged</span></span></summary>
+      <summary><h4 class="ct">Reservation edit QC gate</h4><span class="sum-f"><b>42 cases</b><span>Across 5 entry points and 5 functions, with spec gaps logged</span></span></summary>
       <div class="case-body">
         <div class="meta"><span><b>Role:</b> formal QC gate before QA</span><span><b>Period:</b> Oct 2026</span><span><b>Scope:</b> 5 subtasks</span></div>
         <div class="story">
@@ -429,8 +585,10 @@ a.member:hover{border-color:var(--cobalt)}
       </div>
     </details>
 
-  </div>
-</section>
+      </div>
+    </div>
+  </section>
+
 
 <section class="band" style="padding-top:0" id="builds">
   <div class="wrap">
@@ -462,9 +620,7 @@ a.member:hover{border-color:var(--cobalt)}
     <div>
       <h2>Also delivered</h2>
       <ul>
-        <li>Single sign-on migration plan: hard cutover, session limits, staff offboarding procedure, risk register and a cleaned user list across two systems.</li>
         <li>Order creation rules for 3 entry points and 3 product types, covering device IDs, free gifts and vouchers, as a spec and rules matrix for the development lead.</li>
-        <li>Role permission comparison for a system migration, catching reused role IDs and incomplete permission data before mapping began.</li>
       </ul>
     </div>
     <div class="principles" id="approach">
