@@ -271,9 +271,9 @@ body{background:var(--bg)}
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#work">Work</a></li>
+    <li><a href="#people">People</a></li>
     <li><a href="#case-studies">Projects</a></li>
     <li><a href="#builds">Products</a></li>
-    <li><a href="#people">People</a></li>
     <li class="keep"><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -375,6 +375,21 @@ body{background:var(--bg)}
   </div>
 </section>
 
+<section class="band" style="padding-top:0" id="people">
+  <div class="wrap">
+    <h2 class="people-h"><span class="eyebrow">Network</span>People I work with</h2>
+    <div class="people" id="peopleGrid"></div>
+  </div>
+</section>
+<script>
+/* PEOPLE: one entry per person. Add someone only with their consent.
+   photo: put the image in the team/ folder next to index.html, e.g. "team/aisha.jpg" (square, 400px+).
+   Leave photo as "" to show their initials instead.
+{ name:"First Last", role:"Senior Developer", email:"name@example.com", photo:"team/first.jpg",
+  about:"One or two sentences on what they work on.", skills:["Laravel","APIs","QA automation"] }, */
+const PEOPLE = [
+];
+</script>
 <section class="band" style="padding-top:0;padding-bottom:0" id="case-studies">
   <div class="wrap cases-bar"><h2><span class="eyebrow">In depth</span>Projects</h2><button type="button" id="toggleAll">Expand all</button></div>
 </section>
@@ -662,21 +677,6 @@ body{background:var(--bg)}
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="people">
-  <div class="wrap">
-    <h2 class="people-h"><span class="eyebrow">Network</span>People I work with</h2>
-    <div class="people" id="peopleGrid"></div>
-  </div>
-</section>
-<script>
-/* PEOPLE: one entry per person. Add someone only with their consent.
-   photo: put the image in the team/ folder next to index.html, e.g. "team/aisha.jpg" (square, 400px+).
-   Leave photo as "" to show their initials instead.
-{ name:"First Last", role:"Senior Developer", email:"name@example.com", photo:"team/first.jpg",
-  about:"One or two sentences on what they work on.", skills:["Laravel","APIs","QA automation"] }, */
-const PEOPLE = [
-];
-</script>
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
