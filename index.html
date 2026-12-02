@@ -239,6 +239,12 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(14,116,144,.08),transpare
 .contact{border-top:1px solid var(--edge);background:linear-gradient(rgba(14,116,144,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(14,116,144,.07) 1px,transparent 1px) 0 0/32px 32px,var(--strip)}
 .foot{background:var(--bg);border-top:1px solid var(--rule)}
 .menu{background:rgba(255,255,255,.88)}
+.principles h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pgrid p{margin:0;background:#ffffff;border:1px solid var(--rule);border-radius:8px;padding:18px;color:var(--soft);font-size:15.5px}
+.principles .pgrid p+p{margin-top:0}
+.pgrid b{color:var(--ink);font:600 17px/1.25 "Space Grotesk",Inter,sans-serif;margin-bottom:6px}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head>
@@ -253,7 +259,6 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(14,116,144,.08),transpare
     <li><a href="#work">Work</a></li>
     <li><a href="#case-studies">Projects</a></li>
     <li><a href="#builds">Products</a></li>
-    <li><a href="#approach">How I work</a></li>
     <li class="keep"><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -632,22 +637,6 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(14,116,144,.08),transpare
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap also">
-    <div>
-      <h2>Also delivered</h2>
-      <ul>
-        <li>Order creation rules for 3 entry points and 3 product types, covering device IDs, free gifts and vouchers, as a spec and rules matrix for the development lead.</li>
-      </ul>
-    </div>
-    <div class="principles" id="approach">
-      <h2>How I work</h2>
-      <p><b>Find the gap before the build.</b>A question asked before a sprint costs minutes; the same question after launch costs customers.</p>
-      <p><b>Write it so it can be tested.</b>Every rule I specify has an expected result QA can check.</p>
-      <p><b>Look beyond the ticket.</b>When one report is wrong, I check every report that shares its pattern.</p>
-    </div>
-  </div>
-</section>
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
