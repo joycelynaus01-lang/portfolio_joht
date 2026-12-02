@@ -168,13 +168,13 @@ a.member:hover{border-color:var(--cobalt)}
 .menu a{display:inline-block;padding:15px 0;font:600 12.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
 .menu a:hover{color:var(--cobalt);border-bottom-color:var(--cobalt)}
 .menu a:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
-@media(max-width:600px){.menu li:not(.keep):not(:first-child):not(:nth-child(2)):not(:nth-child(4)){display:none}}
+@media(max-width:600px){.menu ul{gap:0 10px;padding:0 10px}.menu a{font-size:11px;letter-spacing:.04em}}
 .hero{padding-top:clamp(20px,3vw,36px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
 .portrait{position:relative;margin:0;min-height:clamp(320px,42vw,520px);border-radius:8px;overflow:hidden;background:radial-gradient(70% 60% at 75% 20%,rgba(255,255,255,.22),transparent 70%),linear-gradient(135deg,#22a5c4,#0e7490)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,32px);background:linear-gradient(transparent,rgba(8,47,73,.72))}
-.portrait h1{color:#fff;font-size:clamp(24px,3.2vw,38px);max-width:22ch}
+.portrait .hero-line{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#fff;font-size:clamp(24px,3.2vw,38px);max-width:22ch}
 .side{display:flex;flex-direction:column;gap:14px}
 .social{display:flex;gap:14px;justify-content:center}
 .social a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);color:var(--ink)}
@@ -286,16 +286,17 @@ body{background:var(--bg)}
   .grid .n a{font-size:13px}
   .grid .s{font-size:11.5px}
   .grid .c i{width:16px;height:16px}
-  .grid .g{padding:7px 8px;font-size:10.5px}
+  .grid .g{padding:7px 8px;font-size:11px}
 }
 .grid .h .short{display:none}
 @media(max-width:640px){.grid .h .full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.grid .h .short{display:inline}}
+.foot a{display:inline-block;padding:8px 0}
 </style>
 
 </head>
 <body>
 <header class="mast" id="top">
-  <p class="mast-name">Joycelyn Ong</p>
+  <h1 class="mast-name">Joycelyn Ong</h1>
   <p class="mast-role">Business Analyst · Technical Project Executive</p>
 </header>
 <nav class="menu" aria-label="Main">
@@ -314,7 +315,7 @@ body{background:var(--bg)}
     <figure class="portrait">
       <!-- Drop your photo next to index.html as joycelyn.jpg (landscape, at least 1600px wide). Until then the cobalt panel shows. -->
       <img src="joycelyn.jpg" alt="Joycelyn Ong" onerror="this.remove()">
-      <figcaption><h1>I catch the costly gaps before they reach a sprint or a customer.</h1></figcaption>
+      <figcaption><p class="hero-line">I catch the costly gaps before they reach a sprint or a customer.</p></figcaption>
     </figure>
     <aside class="side">
       <div class="social">
