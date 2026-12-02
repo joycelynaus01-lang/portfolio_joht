@@ -327,7 +327,7 @@ button.btn{cursor:pointer;font:600 15px Inter,sans-serif}
     <aside class="side">
       <div class="social">
         <a href="https://www.linkedin.com/in/joycelynong/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-1.9 3.76-1.9 4.02 0 4.88 2.5 4.88 5.8v5.6h-4v-5c0-1.2-.02-2.8-1.7-2.8-1.7 0-1.96 1.3-1.96 2.7v5.1h-4z"/></svg></a>
-        <a href="mailto:joycelyn.ong32@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L20 7H4zm-8.5-3.6V17h17V8.6L12 14.4z"/></svg></a>
+        <a href="#contact" data-mail aria-label="Email me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L20 7H4zm-8.5-3.6V17h17V8.6L12 14.4z"/></svg></a>
       </div>
       <p class="intro">Hi, I'm Joycelyn. I turn messy requirements into specs developers can build and tests QA can run. Selected work, 2025 to 2026, at a Singapore multi-outlet phone retailer (trade-in, repair and online store).</p>
       <p class="side-label">At a glance</p>
@@ -337,7 +337,7 @@ button.btn{cursor:pointer;font:600 15px Inter,sans-serif}
         <div class="fig"><b>0</b><span>rollbacks on releases I gated</span></div>
       </div>
       <p class="side-label">Get in touch</p>
-      <div class="side-actions"><a class="btn solid" href="mailto:joycelyn.ong32@gmail.com">Email me</a><button type="button" class="btn ghost copy" data-copy="joycelyn.ong32@gmail.com">Copy email</button></div>
+      <div class="side-actions"><a class="btn solid" href="#contact" data-mail>Email me</a><button type="button" class="btn ghost copy" data-copy>Copy email</button></div>
       <p class="where">Malaysia · open to remote</p>
     </aside>
   </div>
@@ -729,7 +729,7 @@ const PEOPLE = [
       <h2>Looking for an analyst who catches the gap before the build?</h2>
       <p>I'm based in Malaysia and open to remote roles. The quickest way to reach me is email.</p>
     </div>
-    <div class="actions"><a class="btn solid" href="mailto:joycelyn.ong32@gmail.com">joycelyn.ong32@gmail.com</a><button type="button" class="btn ghost copy" data-copy="joycelyn.ong32@gmail.com">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/joycelynong/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></div>
+    <div class="actions"><a class="btn solid" href="#contact" data-mail>Email me</a><button type="button" class="btn ghost copy" data-copy>Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/joycelynong/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></div>
   </div>
 </section>
 <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
@@ -737,7 +737,7 @@ const PEOPLE = [
 
 <footer class="band foot">
   <div class="wrap">
-    <span>Joycelyn Ong · joycelyn.ong32@gmail.com · <a href="https://www.linkedin.com/in/joycelynong/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></span>
+    <span>Joycelyn Ong · <a href="https://www.linkedin.com/in/joycelynong/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></span>
     <p class="note">Employer, colleague and system names are withheld for confidentiality. Ticket figures come from my own task records; estimates are marked as such.</p>
   </div>
 </footer>
@@ -795,6 +795,9 @@ g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);u
 <script>
 {
 const status=document.getElementById('copyStatus');
+/* The address is assembled only when someone clicks, so it never appears in the page text or HTML. */
+const EMAIL=()=>['joycelyn','ong32'].join('.')+String.fromCharCode(64)+['gmail','com'].join('.');
+document.querySelectorAll('[data-mail]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+EMAIL();}));
 const copyText=async t=>{
   try{await navigator.clipboard.writeText(t);return true;}catch(e){}
   const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
@@ -803,10 +806,10 @@ const copyText=async t=>{
 document.querySelectorAll('[data-copy]').forEach(b=>{
   const label=b.textContent;
   b.addEventListener('click',async()=>{
-    const ok=await copyText(b.dataset.copy);
-    b.textContent=ok?'Copied!':b.dataset.copy;
+    const ok=await copyText(EMAIL());
+    b.textContent=ok?'Copied!':'Use Email me';
     b.classList.toggle('done',ok);
-    status.textContent=ok?'Email address copied':'Copy failed. The address is '+b.dataset.copy;
+    status.textContent=ok?'Email address copied':'Copy failed. Use the Email me button instead.';
     clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=label;b.classList.remove('done');status.textContent='';},ok?2000:6000);
   });
 });
