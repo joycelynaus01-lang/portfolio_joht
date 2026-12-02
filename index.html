@@ -247,9 +247,23 @@ body{background:var(--bg)}
 @media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 /* people */
 .people-h{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.people{grid-template-columns:minmax(0,1fr)}}
+.people-bar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.people-bar .people-h{margin-bottom:0}
+.people{--per:3;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px*(var(--per) - 1))/var(--per));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
+.people::-webkit-scrollbar{display:none}
+.people>*{scroll-snap-align:start}
+.people:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:8px}
+@media(max-width:900px){.people{--per:2}}
+@media(max-width:560px){.people{--per:1.15}}
+@media(prefers-reduced-motion:reduce){.people{scroll-behavior:auto}}
+.car-ctrl{display:flex;gap:8px}
+.car-ctrl[hidden]{display:none}
+.car-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);background:#ffffff;cursor:pointer;display:grid;place-items:center}
+.car-btn span{width:9px;height:9px;border-left:2px solid var(--cobalt);border-bottom:2px solid var(--cobalt);transform:translateX(2px) rotate(45deg)}
+.car-btn.next span{transform:translateX(-2px) rotate(-135deg)}
+.car-btn:hover:not(:disabled){border-color:var(--cobalt)}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 .person{background:#ffffff;border:1px solid var(--rule);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .person .ph{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--zone);display:grid;place-items:center;font:600 22px var(--mono);color:var(--cobalt);border:1px solid var(--edge)}
 .person h3{font-size:19px}
@@ -380,8 +394,14 @@ body{background:var(--bg)}
 
 <section class="band" style="padding-top:0" id="people">
   <div class="wrap">
-    <h2 class="people-h"><span class="eyebrow">Network</span>People I work with</h2>
-    <div class="people" id="peopleGrid"></div>
+    <div class="people-bar">
+      <h2 class="people-h"><span class="eyebrow">Network</span>People I work with</h2>
+      <div class="car-ctrl" id="peopleCtrl">
+        <button type="button" class="car-btn" id="peoplePrev" aria-label="Previous people"><span aria-hidden="true"></span></button>
+        <button type="button" class="car-btn next" id="peopleNext" aria-label="Next people"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="people" id="peopleGrid" tabindex="0" aria-label="People I work with, scroll sideways for more"></div>
   </div>
 </section>
 <script>
@@ -739,6 +759,13 @@ if(!PEOPLE.length){
     ${p.email?`<a class="em" href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}
   </article>`).join('');
 }
+const prev=document.getElementById('peoplePrev'),next=document.getElementById('peopleNext'),ctrl=document.getElementById('peopleCtrl');
+const step=()=>{const c=g.firstElementChild;return c?c.getBoundingClientRect().width+16:g.clientWidth};
+const upd=()=>{const max=g.scrollWidth-g.clientWidth;ctrl.hidden=max<=2;prev.disabled=g.scrollLeft<=2;next.disabled=g.scrollLeft>=max-2;};
+prev.addEventListener('click',()=>g.scrollBy({left:-step()}));
+next.addEventListener('click',()=>g.scrollBy({left:step()}));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();g.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:-step()})}});
+g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
 </script>
 </body>
