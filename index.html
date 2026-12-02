@@ -276,6 +276,20 @@ body{background:var(--bg)}
 .person.empty .chip{border-style:dashed}
 .person.empty .em{font-size:14px;margin-top:auto}
 .person.empty .ph{border-style:dashed}
+/* stage grid fits its container: no sideways scroll */
+.mx{overflow-x:visible}
+.grid{grid-template-columns:minmax(0,2.1fr) repeat(5,minmax(0,.8fr)) minmax(0,1.3fr);min-width:0}
+.grid .s{white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .grid>div{padding:9px 5px}
+  .grid .h{font-size:11px;padding:8px 3px;hyphens:auto}
+  .grid .n a{font-size:13px}
+  .grid .s{font-size:11.5px}
+  .grid .c i{width:16px;height:16px}
+  .grid .g{padding:7px 8px;font-size:10.5px}
+}
+.grid .h .short{display:none}
+@media(max-width:640px){.grid .h .full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.grid .h .short{display:inline}}
 </style>
 
 </head>
@@ -340,11 +354,11 @@ body{background:var(--bg)}
     <div class="mx">
       <div class="grid" role="table" aria-label="Projects by delivery stage">
         <div class="h l" role="columnheader">Project</div>
-        <div class="h" role="columnheader">Find the gap</div>
-        <div class="h" role="columnheader">Specify</div>
-        <div class="h" role="columnheader">Coordinate</div>
-        <div class="h" role="columnheader">QC gate</div>
-        <div class="h" role="columnheader">After launch</div>
+        <div class="h" role="columnheader"><span class="full">Find the gap</span><span class="short" aria-hidden="true">Gap</span></div>
+        <div class="h" role="columnheader"><span class="full">Specify</span><span class="short" aria-hidden="true">Spec</span></div>
+        <div class="h" role="columnheader"><span class="full">Coordinate</span><span class="short" aria-hidden="true">Coord</span></div>
+        <div class="h" role="columnheader"><span class="full">QC gate</span><span class="short" aria-hidden="true">QC</span></div>
+        <div class="h" role="columnheader"><span class="full">After launch</span><span class="short" aria-hidden="true">After</span></div>
         <div class="h l" role="columnheader">Outcome</div>
 
         <div class="g">Payment project</div>
