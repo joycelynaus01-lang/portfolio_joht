@@ -257,7 +257,10 @@ body{background:var(--bg)}
 .person p{color:var(--soft);font-size:15px}
 .person .sk{display:flex;flex-wrap:wrap;gap:6px}
 .person a.em{font-size:14px;word-break:break-all;margin-top:auto}
-.person.empty{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;min-height:220px;color:var(--soft)}
+.person.empty{border-style:dashed;background:transparent}
+.person.empty h3,.person.empty .r,.person.empty p,.person.empty .chip,.person.empty .em{color:#94a3b8}
+.person.empty .chip{border-style:dashed}
+.person.empty .em{font-size:14px;margin-top:auto}
 .person.empty .ph{border-style:dashed}
 </style>
 
@@ -717,7 +720,15 @@ const g=document.getElementById('peopleGrid');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>esc(n).split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
 if(!PEOPLE.length){
-  g.innerHTML=Array.from({length:3},()=>'<div class="person empty"><span class="ph">+</span><p>Profile to come</p></div>').join('');
+  const card=`<div class="person empty" aria-label="Profile to come">
+    <span class="ph">+</span>
+    <h3>Name</h3>
+    <span class="r">Role</span>
+    <p>A short line about their work.</p>
+    <div class="sk"><span class="chip">Skill</span><span class="chip">Skill</span><span class="chip">Skill</span></div>
+    <span class="em">email@example.com</span>
+  </div>`;
+  g.innerHTML=card.repeat(3);
 }else{
   g.innerHTML=PEOPLE.map(p=>`<article class="person">
     ${p.photo?`<img class="ph" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`:`<span class="ph" aria-hidden="true">${ini(p.name)}</span>`}
