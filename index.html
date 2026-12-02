@@ -59,8 +59,9 @@ a{color:var(--cobalt)}
 .case{display:block;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
 .case>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) 32px;gap:8px 24px;align-items:center;padding-block:20px}
 .case>summary::-webkit-details-marker{display:none}
-.case>summary::after{content:"+";font:500 26px/1 "Space Grotesk",Inter,sans-serif;color:var(--cobalt);justify-self:end}
-.case[open]>summary::after{content:"\2212"}
+.case>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--cobalt);border-bottom:2px solid var(--cobalt);transform:translateY(-3px) rotate(45deg);transition:transform .2s;justify-self:end;margin-right:6px}
+.case[open]>summary::after{transform:translateY(3px) rotate(-135deg)}
+@media(prefers-reduced-motion:reduce){.case>summary::after{transition:none}}
 .case>summary:hover h3{color:var(--cobalt)}
 .case>summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
 .sum-f{text-align:right}
