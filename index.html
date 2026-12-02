@@ -377,7 +377,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="checkout" open>
       <summary><h4 class="ct">Online checkout and device locking</h4><span class="sum-f"><b>Caught pre-sprint</b><span>A double-booking risk that would have sold one physical phone to two customers</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> technical project lead and QC</span><span><b>Period:</b> 2026, live August 2026</span><span><b>With:</b> 4 developers, QA, payment gateway</span></div>
+        <div class="meta"><span><b>Period:</b> 2026, live August 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>The online store was moving to a new payment gateway. Each second-hand phone is a unique unit identified by its IMEI, but checkout held only the product, not the unit.</p></div>
         <div><h4>What I did</h4><p>Identified that two customers paying within the same window could secure the same IMEI.</p></div>
@@ -389,7 +389,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="orders">
       <summary><h4 class="ct">Paid orders with no stock reserved</h4><span class="sum-f"><b>18 of 21</b><span>Recent web orders were paid while the store system failed to reserve stock</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> investigator and incident author</span><span><b>Period:</b> Oct 2026</span><span><b>Audience:</b> development team</span></div>
+        <div class="meta"><span><b>Period:</b> Oct 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>A single customer query about a collection the next day. Tracing it through the application log showed the order was paid but no unit had been reserved, and nothing had alerted anyone.</p></div>
         <div><h4>What I did</h4><p>Checked every web order since the start of the pattern, then identified two root causes: website products not mapped to store stock, and units already reserved elsewhere. Wrote an incident document with evidence, affected orders, proposed fixes and open questions.</p></div>
@@ -401,7 +401,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="reports">
       <summary><h4 class="ct">Sales reports with wrong payment labels</h4><span class="sum-f"><b>6 reports</b><span>Confirmed affected, with 3 more flagged for checking</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> analyst, root-cause tracing</span><span><b>Period:</b> Oct 2026</span><span><b>Scope:</b> about 73 reports reviewed</span></div>
+        <div class="meta"><span><b>Period:</b> Oct 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>When a single sale used more than one payment method, the compliance sales export attached amounts to the wrong method. Finance could not trust payment totals by method.</p></div>
         <div><h4>What I did</h4><p>Compared the exported files against the report code and traced the cause to a field-numbering mismatch between payment names and amounts. I then checked the same pattern across every report in the file, not just the one raised.</p></div>
@@ -431,7 +431,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="launch">
       <summary><h4 class="ct">Launch weekend and slot booking</h4><span class="sum-f"><b>13 outlets</b><span>Opened at 9am for a flagship phone launch, on the planned date</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> requirements owner for one of two workstreams</span><span><b>Period:</b> Sep 2026</span><span><b>Scope:</b> 13 outlets opening early</span></div>
+        <div class="meta"><span><b>Period:</b> Sep 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>For a major phone launch, 13 of 19 outlets would open two hours early. Reservations, web orders and booking slots all assumed normal opening hours, and customers could not see which time slots had capacity.</p></div>
         <div><h4>What I did</h4><p>Wrote the requirement spec for the reservation, web order and slot management workstream. Slot management had been marked optional; I treated it as committed because launch-day queues depended on it. I built a logic simulator to check the rules before handover to developers.</p></div>
@@ -472,7 +472,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="mapping">
       <summary><h4 class="ct">Product mapping and receipt fixes</h4><span class="sum-f"><b>~20 a day</b><span>Accessories needing manual re-mapping between website and store stock</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> analyst and QA author</span><span><b>Period:</b> Nov 2026</span><span><b>Deliverables:</b> 4</span></div>
+        <div class="meta"><span><b>Period:</b> Nov 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>Bulk mapping could silently save wrong matches: in one incident, 16 styluses were linked to an older model's option. Separately, receipts at branches without a header printed the amount column out of line.</p></div>
         <div><h4>What I did</h4><p>Traced and specified the root cause and fix for wrong mapping, and for the receipt layout. Wrote a QA test pack (2 test cases, 3 pass/fail checks, 22 screenshotted steps) because QA had no clear definition of what to test, and specified a clear error message for invalid mappings.</p></div>
@@ -545,7 +545,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="fulfilment">
       <summary><h4 class="ct">Delivery fulfilment rules</h4><span class="sum-f"><b>20 scenarios</b><span>All 16 spec cases reproduced, plus 4 edge cases the specs did not show</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> analyst, rules and test design</span><span><b>Period:</b> Nov to Dec 2026</span><span><b>Scope:</b> Standard and Same-day delivery</span></div>
+        <div class="meta"><span><b>Period:</b> Nov to Dec 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>Two delivery options needed rules for which branch fulfils an order. Standard delivery takes the oldest stock first (FIFO) across every branch, head-office stock included. Same-day must ship complete from a single retail branch. Written as tables, the rules were easy to misread and hard to test.</p></div>
         <div><h4>What I did</h4><p>Turned both specs into an interactive rule tester. Set stock across branches, build an order, and it shows which branch fulfils it, which units are picked, and when a transfer between branches is created. It also simulates a unit selling before the customer pays, and exports any scenario as test data.</p></div>
@@ -584,7 +584,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="voucher">
       <summary><h4 class="ct">Voucher payments saved wrongly</h4><span class="sum-f"><b>8 gaps</b><span>Traced across checkout, order editing and reporting code</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> analyst and fix guide author</span><span><b>Period:</b> Dec 2026</span><span><b>Status:</b> ready for staging test</span></div>
+        <div class="meta"><span><b>Period:</b> Dec 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>Staff chose Voucher Payment at checkout, but the database still stored the payment under its old name. An earlier change had renamed only the labels on screens, receipts and reports, so records were mixed and the team believed the problem was already fixed.</p></div>
         <div><h4>What I did</h4><p>Traced every place that saves a payment type and found the main checkout paths never converted the name; only editing a receipt did. Wrote a step-by-step guide for the developer: 5 small code changes, 6 staging tests, a backfill of old records with backup and rollback, and an undo plan.</p></div>
@@ -596,7 +596,7 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
     <details class="case" id="qc">
       <summary><h4 class="ct">Reservation edit QC gate</h4><span class="sum-f"><b>42 cases</b><span>Across 5 entry points and 5 functions, with spec gaps logged</span></span></summary>
       <div class="case-body">
-        <div class="meta"><span><b>Role:</b> formal QC gate before QA</span><span><b>Period:</b> Oct 2026</span><span><b>Scope:</b> 5 subtasks</span></div>
+        <div class="meta"><span><b>Period:</b> Oct 2026</span></div>
         <div class="story">
         <div><h4>Problem</h4><p>An enhancement let staff edit reservations: change devices, release units, move them between branches. Several expected results were undefined in the spec, so nobody could say whether a behaviour was a bug.</p></div>
         <div><h4>What I did</h4><p>Built a test tracker of 42 cases with an entry-point coverage matrix, and logged each undefined behaviour as a spec gap. Closed the gaps by confirming the business rules for branch transfers and locked reservations, then prioritised a 10-case gate check for the deadline.</p></div>
