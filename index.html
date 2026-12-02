@@ -298,6 +298,33 @@ button.btn{cursor:pointer;font:600 15px Inter,sans-serif}
 .btn.copy{background:#ffffff}
 .btn.copy.done{border-color:var(--cobalt);color:var(--cobalt)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* waiting-list pop-up */
+.builds-head{align-items:center}
+.wl-open{font:600 14.5px Inter,sans-serif;color:var(--cobalt);background:#ffffff;border:1px solid var(--cobalt);border-radius:6px;padding:9px 16px;min-height:42px;cursor:pointer}
+.wl-open:hover{background:var(--zone)}
+.wl{position:fixed;right:24px;bottom:24px;z-index:30;width:min(380px,calc(100vw - 32px));background:#ffffff;border:1px solid var(--edge);border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.18);padding:22px 22px 18px;animation:wl-in .35s ease-out}
+.wl[hidden]{display:none}
+@keyframes wl-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.wl{animation:none}}
+.wl h2{font-size:21px;margin:2px 0 6px}
+.wl p{color:var(--soft);font-size:14.5px}
+.wl-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font:400 24px/1 Inter,sans-serif;color:var(--soft);cursor:pointer;border-radius:6px}
+.wl-x:hover{background:var(--zone);color:var(--ink)}
+.wl fieldset{border:0;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.wl legend{font-size:13.5px;font-weight:600;margin-bottom:6px;padding:0}
+.wl fieldset label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.wl input[type=checkbox]{width:18px;height:18px;accent-color:var(--cobalt)}
+.wl-email{display:grid;gap:6px;margin-top:14px;font-size:13.5px;font-weight:600}
+.wl-email input{font:400 15px Inter,sans-serif;padding:10px 12px;border:1px solid var(--edge);border-radius:6px;min-height:44px;color:var(--ink);background:#ffffff}
+.wl-email input:focus{outline:2px solid var(--cobalt);outline-offset:1px;border-color:var(--cobalt)}
+.wl-err{color:#b42318!important;font-size:13.5px!important;min-height:0;margin-top:6px}
+.wl-err:empty{display:none}
+.wl-go{width:100%;justify-content:center;margin-top:14px;cursor:pointer;font:600 15px Inter,sans-serif}
+.wl-fine{font-size:12.5px!important;margin-top:8px;text-align:center}
+.wl-done{padding:8px 0 4px}
+@media(max-width:560px){.wl{right:16px;left:16px;bottom:16px;width:auto}}
+.eyebrow-only{font-size:inherit;line-height:1}
+.eyebrow-only .eyebrow{margin:0}
 </style>
 
 </head>
@@ -699,7 +726,8 @@ const PEOPLE = [
 <section class="band" style="padding-top:0" id="builds">
   <div class="wrap">
     <div class="builds-head">
-      <h2><span class="eyebrow">Side projects</span>Products I built on my own time</h2>
+      <h2 class="eyebrow-only"><span class="eyebrow">Products</span></h2>
+      <button type="button" class="wl-open" id="wlOpen">Join the waiting list</button>
     </div>
     <div class="builds">
       <article class="build" id="oz">
@@ -732,6 +760,30 @@ const PEOPLE = [
 </section>
 <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
 </main>
+<div class="wl" id="waitlist" role="dialog" aria-labelledby="wlTitle" aria-describedby="wlDesc" hidden>
+  <button type="button" class="wl-x" id="wlClose" aria-label="Close waiting list">&times;</button>
+  <form id="wlForm" novalidate>
+    <span class="eyebrow">Early access</span>
+    <h2 id="wlTitle">Want updates on these products?</h2>
+    <p id="wlDesc">Join the waiting list and I'll let you know when there's something new to try.</p>
+    <fieldset>
+      <legend>I'm interested in</legend>
+      <label><input type="checkbox" name="product" value="oz" checked> OZ! social scanner</label>
+      <label><input type="checkbox" name="product" value="survey"> Survey platform</label>
+    </fieldset>
+    <label class="wl-email">Your email
+      <input type="email" name="email" id="wlEmail" autocomplete="email" required placeholder="you@company.com">
+    </label>
+    <p class="wl-err" id="wlErr" role="alert"></p>
+    <button type="submit" class="btn solid wl-go">Join the waiting list</button>
+    <p class="wl-fine">Only product updates, nothing else. Reply anytime to be removed.</p>
+  </form>
+  <div class="wl-done" id="wlDone" hidden>
+    <h2>You're on the list</h2>
+    <p>Thanks! I'll be in touch when there's an update.</p>
+  </div>
+</div>
+
 
 <footer class="band foot">
   <div class="wrap">
@@ -810,6 +862,56 @@ document.querySelectorAll('[data-copy]').forEach(b=>{
     status.textContent=ok?'Email address copied':'Copy failed. Use the Email me button instead.';
     clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=label;b.classList.remove('done');status.textContent='';},ok?2000:6000);
   });
+});
+}
+</script>
+
+<script>
+/* WAITING LIST
+   Paste your Google Form details below to send sign-ups to your Google Sheet.
+   Until then, "Join" opens the visitor's email app with a pre-filled request to you. */
+const WAITLIST = {
+  formAction: '',      // e.g. 'https://docs.google.com/forms/d/e/XXXX/formResponse'
+  emailEntry: '',      // e.g. 'entry.123456789'  (the Email question)
+  productEntry: '',    // e.g. 'entry.987654321'  (the checkbox question)
+  products: { oz: 'OZ! social scanner', survey: 'Survey platform' }  // must match the form's option labels exactly
+};
+{
+const box=document.getElementById('waitlist'), form=document.getElementById('wlForm'), done=document.getElementById('wlDone');
+const err=document.getElementById('wlErr'), email=document.getElementById('wlEmail');
+const KEY='waitlist-state';
+const state=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+const save=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+let lastFocus=null;
+const open=(byUser)=>{ if(!box.hidden) return; lastFocus=document.activeElement; box.hidden=false; if(byUser) email.focus({preventScroll:true}); if(state()!=='joined') save('seen'); };
+const close=()=>{ box.hidden=true; if(lastFocus&&document.contains(lastFocus)) lastFocus.focus({preventScroll:true}); };
+document.getElementById('wlClose').addEventListener('click',close);
+document.getElementById('wlOpen').addEventListener('click',()=>open(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close();});
+// show once per visitor, the first time Side projects scrolls into view
+if(!state() && 'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); open(false); } },{rootMargin:'0px 0px -40% 0px'});
+  io.observe(document.getElementById('builds'));
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); err.textContent='';
+  const picked=[...form.querySelectorAll('input[name=product]:checked')].map(c=>WAITLIST.products[c.value]);
+  const addr=email.value.trim();
+  if(!picked.length){err.textContent='Pick at least one product.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)){err.textContent='Please enter a valid email address.';email.focus();return;}
+  const finish=()=>{form.hidden=true;done.hidden=false;save('joined');};
+  if(WAITLIST.formAction && WAITLIST.emailEntry && WAITLIST.productEntry){
+    const fd=new FormData(); fd.append(WAITLIST.emailEntry,addr); picked.forEach(p=>fd.append(WAITLIST.productEntry,p));
+    const btn=form.querySelector('.wl-go'); btn.disabled=true; btn.textContent='Joining…';
+    try{ await fetch(WAITLIST.formAction,{method:'POST',mode:'no-cors',body:fd}); finish(); }
+    catch(x){ err.textContent='Something went wrong. Please try again.'; btn.disabled=false; btn.textContent='Join the waiting list'; }
+  }else{
+    const to=['joycelyn','ong32'].join('.')+String.fromCharCode(64)+['gmail','com'].join('.');
+    const subj='Waiting list: '+picked.join(', ');
+    const body='Hi Joycelyn,\n\nPlease add me to the waiting list for: '+picked.join(', ')+'.\nMy email: '+addr+'\n';
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    finish();
+  }
 });
 }
 </script>
