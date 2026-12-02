@@ -17,7 +17,7 @@
    COLOUR cobalt title strip, white ground, black ink, pale cobalt zones; night ink-blue
    TYPE Space Grotesk 600 + Inter
    LAYOUT laptop: strip with name and figures across, matrix full width beneath; phone: stacked, matrix keeps short stage labels */
-:root{color-scheme:dark;--bg:#0a0f1a;--ink:#e6edf5;--soft:#94a3b8;--rule:#1f2a3c;--zone:#101a2b;--cobalt:#22d3ee;--strip:#0d1726;--on:#e6edf5;--off:#1a2436;--edge:#2b3a52;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+:root{color-scheme:light;--bg:#f7f9fc;--ink:#0f172a;--soft:#475569;--rule:#e2e8f0;--zone:#eaf3f7;--cobalt:#0e7490;--strip:#eef6f9;--on:#0f172a;--off:#e2e8f0;--edge:#cbd5e1;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -143,7 +143,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .strip{margin-top:0;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(36px,5vw,64px)}
 .actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--edge)}
-.btn.solid{background:var(--cobalt);color:#04121a;border-color:var(--cobalt)}
+.btn.solid{background:var(--cobalt);color:#ffffff;border-color:var(--cobalt)}
 .btn.ghost{color:var(--ink);background:transparent;border-color:var(--edge)}
 .btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,.nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -171,9 +171,9 @@ a.member:hover{border-color:var(--cobalt)}
 @media(max-width:600px){.menu li:not(.keep):not(:first-child):not(:nth-child(2)):not(:nth-child(4)){display:none}}
 .hero{padding-top:clamp(20px,3vw,36px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
-.portrait{position:relative;margin:0;min-height:clamp(320px,42vw,520px);border-radius:8px;overflow:hidden;background:radial-gradient(70% 60% at 75% 20%,rgba(34,211,238,.22),transparent 70%),linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px) 0 0/32px 32px,#0d1726;border:1px solid var(--edge)}
+.portrait{position:relative;margin:0;min-height:clamp(320px,42vw,520px);border-radius:8px;overflow:hidden;background:radial-gradient(70% 60% at 75% 20%,rgba(255,255,255,.22),transparent 70%),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(135deg,#22a5c4,#0e7490)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,32px);background:linear-gradient(transparent,rgba(6,10,20,.85))}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,32px);background:linear-gradient(transparent,rgba(8,47,73,.72))}
 .portrait h1{color:#fff;font-size:clamp(24px,3.2vw,38px);max-width:22ch}
 .side{display:flex;flex-direction:column;gap:14px}
 .social{display:flex;gap:14px;justify-content:center}
@@ -186,7 +186,7 @@ a.member:hover{border-color:var(--cobalt)}
 .side .fig{padding:2px 4px}
 .side .fig b{color:var(--cobalt);font-size:clamp(24px,2.4vw,32px)}
 .side .fig span{color:var(--soft);font-size:12.5px}
-.side .btn.solid{background:var(--cobalt);color:#04121a;border-color:var(--cobalt);justify-content:center}
+.side .btn.solid{background:var(--cobalt);color:#ffffff;border-color:var(--cobalt);justify-content:center}
 .side .where{color:var(--soft);text-align:center;margin-top:-4px}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 /* projects layer */
@@ -219,8 +219,8 @@ a.member:hover{border-color:var(--cobalt)}
 .plain li+li{margin-top:8px}
 @media(max-width:600px){.p-head{grid-template-columns:minmax(0,1fr);gap:6px}.p-num{font-size:28px}.pending{padding-left:0}.plain{padding-left:20px}}
 /* technical layer: dark grid ground, cyan signal, mono labels */
-body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transparent 70%),linear-gradient(rgba(148,163,184,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(148,163,184,.035) 1px,transparent 1px) 0 0/40px 40px,var(--bg);background-attachment:fixed}
-::selection{background:rgba(34,211,238,.3)}
+body{background:radial-gradient(60% 40% at 50% 0%,rgba(14,116,144,.08),transparent 70%),linear-gradient(rgba(15,23,42,.028) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(15,23,42,.028) 1px,transparent 1px) 0 0/40px 40px,var(--bg);background-attachment:fixed}
+::selection{background:rgba(14,116,144,.2)}
 .eyebrow,.p-num,.pcard span,.side-label,.menu a,.chip,.tag,.grid .g,.mast-role,.member .av,.where,.cases-bar button,.key,.grid .s{font-family:var(--mono)}
 .eyebrow::before{content:"// ";opacity:.6}
 .menu a{font-size:12px;letter-spacing:.08em}
@@ -229,16 +229,16 @@ body{background:radial-gradient(60% 40% at 50% 0%,rgba(34,211,238,.06),transpare
 @media(prefers-reduced-motion:reduce){.mast-name::after{animation:none}}
 .mast-role{font-size:14px;color:var(--cobalt)}
 .p-num{font-size:34px;font-weight:600}
-.pcard,.build,.mx,.figbox{background:rgba(13,23,38,.75)}
-.pcard:hover{box-shadow:0 0 0 1px var(--cobalt),0 0 24px rgba(34,211,238,.12)}
+.pcard,.build,.mx,.figbox{background:#ffffff}
+.pcard:hover{box-shadow:0 0 0 1px var(--cobalt),0 6px 20px rgba(14,116,144,.12)}
 .chip,.tag{background:transparent;border:1px solid var(--edge);color:var(--soft)}
-.tag{color:var(--cobalt);border-color:rgba(34,211,238,.4)}
-.grid .c i.y{box-shadow:0 0 10px rgba(34,211,238,.35)}
+.tag{color:var(--cobalt);border-color:rgba(14,116,144,.4)}
+.grid .c i.y{box-shadow:none}
 .side-label{background:transparent;border:1px solid var(--edge);color:var(--soft)}
 .big,.side .figs{background:transparent}
-.contact{border-top:1px solid var(--edge);background:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px) 0 0/32px 32px,var(--strip)}
+.contact{border-top:1px solid var(--edge);background:linear-gradient(rgba(14,116,144,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(14,116,144,.07) 1px,transparent 1px) 0 0/32px 32px,var(--strip)}
 .foot{background:var(--bg);border-top:1px solid var(--rule)}
-.menu{background:rgba(10,15,26,.85)}
+.menu{background:rgba(255,255,255,.88)}
 </style>
 
 </head>
